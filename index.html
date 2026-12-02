@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكازان بغداد | أجهزة كهربائية ومنزلية وإلكترونيات</title>
+<meta name="description" content="متجر مكازان بغداد: أجهزة منزلية وكهربائية وإلكترونيات بأسعار واضحة، توصيل لكل محافظات العراق، الدفع عند الاستلام وشحن مجاني للطلبات فوق 50 ألف دينار.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="مكازان بغداد">
+<meta property="og:description" content="أجهزة منزلية وإلكترونيات، توصيل لكل العراق والدفع عند الاستلام.">
+<meta property="og:image" content="icons/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#view">تخطَّ إلى المحتوى</a>
+
+<div class="promo" role="note">
+  <div class="wrap promo-in">
+    <span class="promo-item">🚚 توصيل سريع لكل محافظات العراق</span>
+    <span class="promo-item">💵 الدفع عند الاستلام</span>
+    <span class="promo-item" id="promoFree">🎁 شحن مجاني فوق 50,000 د.ع</span>
+  </div>
+</div>
+
+<div class="getapp" id="getapp" hidden>
+  <img src="icons/icon.svg" alt="" width="40" height="40">
+  <div><b>تطبيق مكازان بغداد</b><span>أسرع، وعروض تصلك أولاً</span></div>
+  <button class="get" id="install" type="button">تثبيت</button>
+  <button class="x" id="getappClose" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <button class="ib only-m" id="menu" type="button" aria-label="الأقسام"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a class="logo" href="#/" aria-label="مكازان بغداد — الرئيسية"><img src="icons/logo.png" alt="مكازان بغداد" width="137" height="58"></a>
+    <form class="search" id="searchForm" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="ابحث عن منتج أو ماركة…" aria-label="بحث" autocomplete="off" enterkeyhint="search">
+      <button class="clr" id="qclr" type="button" aria-label="مسح" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+    <div class="acts">
+      <a class="act only-d" href="#/account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>حسابي</span></a>
+      <a class="act" href="#/cart" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.5h10L20 7H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="only-d">السلة</span><i class="badge" id="badge" hidden>0</i></a>
+    </div>
+  </div>
+  <nav class="catnav only-d" id="catnav" aria-label="الأقسام"></nav>
+</header>
+
+<main id="view" tabindex="-1"></main>
+<footer id="foot"></footer>
+
+<nav class="tabs" id="tabs" aria-label="التنقل">
+  <a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg><span>الرئيسية</span></a>
+  <a href="#/cats" data-t="cats"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>الأقسام</span></a>
+  <a href="#/deals" data-t="deals"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>العروض</span></a>
+  <a href="#/cart" data-t="cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.5h10L20 7H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span>السلة</span><i class="badge" id="badge2" hidden>0</i></a>
+  <a href="#/account" data-t="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
