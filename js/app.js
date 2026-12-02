@@ -3,6 +3,7 @@
   var S = window.STORE, P = window.PRODUCTS, C = window.CATEGORIES, B = window.BANNERS || [], I = window.ICON_PATHS;
   var $ = function (id) { return document.getElementById(id); };
   var view = $("view"), cart = load(), sort = "new", q = "", deferred = null, heroTimer = null, toastTimer = null;
+  var INAPP = /MagasinApp/.test(navigator.userAgent);
   var GOVS = ["بغداد", "البصرة", "نينوى", "أربيل", "النجف", "كربلاء", "بابل", "الأنبار", "ديالى", "ذي قار", "واسط", "صلاح الدين", "كركوك", "ميسان", "المثنى", "القادسية", "دهوك", "السليمانية", "حلبجة"];
 
   /* أيقونات الواجهة */
@@ -176,7 +177,7 @@
       return '<div class="me"><i>' + u("user") + "</i><div><b>أهلاً بك في " + esc(S.name) + "</b><span>تسوّق بسهولة واطلب بنقرة واحدة</span></div></div>" +
         '<div class="menu">' + row("#/cart", "cart", "سلتي", cartCount() ? "<small>" + cartCount() + "</small>" : "") + row("#/deals", "tag", "العروض") + row("#/cats", "grid", "الأقسام") + row("#/brands", "star", "الماركات") + "</div>" +
         '<div class="menu">' + row(wa(), "wa", "تواصل عبر واتساب", "", ' target="_blank" rel="noopener"') + row("tel:" + esc(S.phoneDisplay), "phone", "اتصل بنا", "<small>" + esc(S.phoneDisplay) + "</small>") +
-        '<button type="button" id="inst2"><span class="ic">' + u("dl") + '</span><span class="t">تثبيت التطبيق على الشاشة الرئيسية</span></button></div>' +
+        (INAPP ? "" : '<button type="button" id="inst2"><span class="ic">' + u("dl") + '</span><span class="t">تثبيت التطبيق على الشاشة الرئيسية</span></button>') + "</div>" +
         '<div class="menu" style="padding:14px 16px;font-size:14px;color:var(--muted)">الدفع عند الاستلام، وشحن مجاني للطلبات فوق ' + money(S.freeShippingFrom) + ". المتجر مسجّل لدى غرفة التجارة برقم 39345.</div>";
     }
   };
@@ -304,7 +305,7 @@
   $("install").addEventListener("click", install);
   $("getappClose").addEventListener("click", function () { $("getapp").hidden = true; try { localStorage.setItem("getapp", "0"); } catch (e) {} });
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
-  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var standalone = INAPP || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   var dismissed = false; try { dismissed = localStorage.getItem("getapp") === "0"; } catch (e) {}
   if (!standalone && !dismissed && window.innerWidth < 960) $("getapp").hidden = false;
   $("promoFree").textContent = "🎁 شحن مجاني فوق " + money(S.freeShippingFrom);

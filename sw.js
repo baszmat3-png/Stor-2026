@@ -1,5 +1,5 @@
 // خدمة تخزين مؤقت بسيطة تجعل الموقع يعمل كتطبيق (PWA) وبدون إنترنت للصفحات المحفوظة
-const CACHE = "m5-v5";
+const CACHE = "m5-v6";
 const FILES = ["./", "index.html", "css/style.css", "js/config.js", "js/products.js", "js/app.js", "icons/icon.svg", "icons/logo.png", "manifest.webmanifest"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
